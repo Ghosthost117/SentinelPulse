@@ -1,0 +1,27 @@
+name: SentinelPulse CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  assess-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests (fail on zero tests)
+        run: |
+          python -c "import unittest, sys; s=unittest.defaultTestLoader.discover('tests', top_level_dir='.'); print('Discovered', s.countTestCases(), 'tests'); sys.exit(0 if s.countTestCases() and unittest.TextTestRunner(verbosity=2).run(s).wasSuccessful() else 1)"
+      - name: Generate assessment
+        run: python -m sentinelpulse fixtures/demo.json --out reports
+      - name: Verify deterministic output
+        run: |
+          diff examples/assessment.json reports/assessment.json
+          diff examples/assessment.html reports/assessment.html
