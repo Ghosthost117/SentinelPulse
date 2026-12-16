@@ -1,0 +1,23 @@
+{
+  "schema_version": 1, "source_type": "synthetic", "workspace": "Northstar Demo SOC", "as_of": "2026-12-15",
+  "scope": {"telemetry": ["SigninLogs", "AuditLogs", "OfficeActivity", "AzureActivity", "DeviceEvents"], "techniques": ["T1078", "T1114.003", "T1098", "T1530", "T1059"], "identity_scenarios": ["risky_signin", "privilege_change", "service_principal_abuse", "legacy_auth"], "automation_scenarios": ["identity_enrichment", "phishing_triage", "account_containment", "incident_routing"]},
+  "sources": [
+    {"name":"SigninLogs","enabled":true,"last_event":"2026-12-15"},
+    {"name":"AuditLogs","enabled":true,"last_event":"2026-12-15"},
+    {"name":"OfficeActivity","enabled":true,"last_event":"2026-12-14"},
+    {"name":"AzureActivity","enabled":true,"last_event":"2026-12-10"}
+  ],
+  "rules": [
+    {"id":"SP-001","name":"Risky sign-in","enabled":true,"severity":"high","owner":"Identity SOC","last_review":"2026-12-01","tested":true,"runbook":true,"techniques":["T1078"],"identity_scenarios":["risky_signin"],"required_sources":["SigninLogs"],"alerts_90d":120,"reviewed_alerts":40,"benign_alerts":8},
+    {"id":"SP-002","name":"External inbox forwarding","enabled":true,"severity":"medium","owner":"Messaging SOC","last_review":"2026-08-10","tested":true,"runbook":true,"techniques":["T1114.003"],"identity_scenarios":[],"required_sources":["OfficeActivity"],"alerts_90d":88,"reviewed_alerts":40,"benign_alerts":30},
+    {"id":"SP-003","name":"Directory role change","enabled":true,"severity":"high","owner":"","last_review":"2026-11-15","tested":true,"runbook":false,"techniques":["T1098"],"identity_scenarios":["privilege_change"],"required_sources":["AuditLogs"],"alerts_90d":12,"reviewed_alerts":8,"benign_alerts":2},
+    {"id":"SP-004","name":"Unusual cloud resource access","enabled":true,"severity":"high","owner":"Cloud SOC","last_review":"2026-11-20","tested":false,"runbook":true,"techniques":["T1530"],"identity_scenarios":[],"required_sources":["AzureActivity"],"alerts_90d":0,"reviewed_alerts":0,"benign_alerts":0},
+    {"id":"SP-005","name":"Script execution anomaly","enabled":false,"severity":"medium","owner":"Endpoint SOC","last_review":"2026-10-01","tested":true,"runbook":true,"techniques":["T1059"],"identity_scenarios":[],"required_sources":["DeviceEvents"],"alerts_90d":0,"reviewed_alerts":0,"benign_alerts":0},
+    {"id":"SP-006","name":"Legacy authentication","enabled":true,"severity":"medium","owner":"Identity SOC","last_review":"2026-11-24","tested":true,"runbook":true,"techniques":["T1078"],"identity_scenarios":["legacy_auth"],"required_sources":["SigninLogs"],"alerts_90d":21,"reviewed_alerts":9,"benign_alerts":3}
+  ],
+  "automations": [
+    {"scenario":"identity_enrichment","enabled":true,"tested":true,"disruptive":false,"approval_gate":false},
+    {"scenario":"phishing_triage","enabled":true,"tested":true,"disruptive":false,"approval_gate":false},
+    {"scenario":"account_containment","enabled":true,"tested":false,"disruptive":true,"approval_gate":false}
+  ]
+}
