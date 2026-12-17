@@ -382,5 +382,11 @@
     "active_rules": 5,
     "sources": 4,
     "automations": 3
+  },
+  "provenance": {
+    "methodology_version": "1.0",
+    "schema_version": 1,
+    "inventory_sha256": "cd39586adefa1d36260090d3b60cc34896e8f9c6ce3ee7231e9ea7c699dc2851",
+    "scope_sha256": "6ba3db67d58c9fe85bb5bb4efbe57ae2e4cbb50f66b24858ffb84be010e5c0cf"
   }
 }

@@ -1,0 +1,654 @@
+{
+  "workspace": "Northstar Demo SOC",
+  "as_of": "2027-01-15",
+  "source_type": "synthetic",
+  "overall": 86.1,
+  "dimensions": [
+    {
+      "name": "Telemetry coverage",
+      "passed": 5,
+      "total": 5,
+      "score": 100.0,
+      "checks": [
+        {
+          "name": "SigninLogs",
+          "passed": true,
+          "evidence": "enabled=True; last event=2027-01-15"
+        },
+        {
+          "name": "AuditLogs",
+          "passed": true,
+          "evidence": "enabled=True; last event=2027-01-15"
+        },
+        {
+          "name": "OfficeActivity",
+          "passed": true,
+          "evidence": "enabled=True; last event=2027-01-15"
+        },
+        {
+          "name": "AzureActivity",
+          "passed": true,
+          "evidence": "enabled=True; last event=2027-01-15"
+        },
+        {
+          "name": "DeviceEvents",
+          "passed": true,
+          "evidence": "enabled=True; last event=2027-01-15"
+        }
+      ]
+    },
+    {
+      "name": "Detection rule quality",
+      "passed": 22,
+      "total": 24,
+      "score": 91.7,
+      "checks": [
+        {
+          "name": "SP-001: owner",
+          "passed": true,
+          "evidence": "Identity SOC"
+        },
+        {
+          "name": "SP-001: review <=90d",
+          "passed": true,
+          "evidence": "2026-12-01"
+        },
+        {
+          "name": "SP-001: test evidence",
+          "passed": true,
+          "evidence": "True"
+        },
+        {
+          "name": "SP-001: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        },
+        {
+          "name": "SP-002: owner",
+          "passed": true,
+          "evidence": "Messaging SOC"
+        },
+        {
+          "name": "SP-002: review <=90d",
+          "passed": true,
+          "evidence": "2027-01-10"
+        },
+        {
+          "name": "SP-002: test evidence",
+          "passed": true,
+          "evidence": "True"
+        },
+        {
+          "name": "SP-002: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        },
+        {
+          "name": "SP-003: owner",
+          "passed": true,
+          "evidence": "Identity SOC"
+        },
+        {
+          "name": "SP-003: review <=90d",
+          "passed": true,
+          "evidence": "2026-11-15"
+        },
+        {
+          "name": "SP-003: test evidence",
+          "passed": true,
+          "evidence": "True"
+        },
+        {
+          "name": "SP-003: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        },
+        {
+          "name": "SP-004: owner",
+          "passed": true,
+          "evidence": "Cloud SOC"
+        },
+        {
+          "name": "SP-004: review <=90d",
+          "passed": true,
+          "evidence": "2026-11-20"
+        },
+        {
+          "name": "SP-004: test evidence",
+          "passed": true,
+          "evidence": "True"
+        },
+        {
+          "name": "SP-004: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        },
+        {
+          "name": "SP-005: owner",
+          "passed": true,
+          "evidence": "Endpoint SOC"
+        },
+        {
+          "name": "SP-005: review <=90d",
+          "passed": false,
+          "evidence": "2026-10-01"
+        },
+        {
+          "name": "SP-005: test evidence",
+          "passed": true,
+          "evidence": "True"
+        },
+        {
+          "name": "SP-005: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        },
+        {
+          "name": "SP-006: owner",
+          "passed": true,
+          "evidence": "Identity SOC"
+        },
+        {
+          "name": "SP-006: review <=90d",
+          "passed": true,
+          "evidence": "2026-11-24"
+        },
+        {
+          "name": "SP-006: test evidence",
+          "passed": false,
+          "evidence": "False"
+        },
+        {
+          "name": "SP-006: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        }
+      ]
+    },
+    {
+      "name": "MITRE coverage",
+      "passed": 5,
+      "total": 5,
+      "score": 100.0,
+      "checks": [
+        {
+          "name": "T1078",
+          "passed": true,
+          "evidence": "SP-001"
+        },
+        {
+          "name": "T1114.003",
+          "passed": true,
+          "evidence": "SP-002"
+        },
+        {
+          "name": "T1098",
+          "passed": true,
+          "evidence": "SP-003"
+        },
+        {
+          "name": "T1530",
+          "passed": true,
+          "evidence": "SP-004"
+        },
+        {
+          "name": "T1059",
+          "passed": true,
+          "evidence": "SP-005"
+        }
+      ]
+    },
+    {
+      "name": "Automation maturity",
+      "passed": 3,
+      "total": 4,
+      "score": 75.0,
+      "checks": [
+        {
+          "name": "identity_enrichment",
+          "passed": true,
+          "evidence": "enabled=True; tested=True; disruptive=False; approval=False"
+        },
+        {
+          "name": "phishing_triage",
+          "passed": true,
+          "evidence": "enabled=True; tested=True; disruptive=False; approval=False"
+        },
+        {
+          "name": "account_containment",
+          "passed": true,
+          "evidence": "enabled=True; tested=True; disruptive=True; approval=True"
+        },
+        {
+          "name": "incident_routing",
+          "passed": false,
+          "evidence": "not inventoried"
+        }
+      ]
+    },
+    {
+      "name": "Identity monitoring",
+      "passed": 2,
+      "total": 4,
+      "score": 50.0,
+      "checks": [
+        {
+          "name": "risky_signin",
+          "passed": true,
+          "evidence": "SP-001"
+        },
+        {
+          "name": "privilege_change",
+          "passed": true,
+          "evidence": "SP-003"
+        },
+        {
+          "name": "service_principal_abuse",
+          "passed": false,
+          "evidence": "no enabled, tested rule with healthy dependencies"
+        },
+        {
+          "name": "legacy_auth",
+          "passed": false,
+          "evidence": "no enabled, tested rule with healthy dependencies"
+        }
+      ]
+    },
+    {
+      "name": "IR integration",
+      "passed": 3,
+      "total": 3,
+      "score": 100.0,
+      "checks": [
+        {
+          "name": "SP-001",
+          "passed": true,
+          "evidence": "owner=Identity SOC; runbook=True"
+        },
+        {
+          "name": "SP-003",
+          "passed": true,
+          "evidence": "owner=Identity SOC; runbook=True"
+        },
+        {
+          "name": "SP-004",
+          "passed": true,
+          "evidence": "owner=Cloud SOC; runbook=True"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "priority": "high",
+      "area": "Identity",
+      "subject": "legacy_auth",
+      "evidence": "No eligible mapped rule in snapshot.",
+      "action": "Validate telemetry and develop or test a detection for this scoped target.",
+      "horizon": "0–30 days"
+    },
+    {
+      "priority": "high",
+      "area": "Identity",
+      "subject": "service_principal_abuse",
+      "evidence": "No eligible mapped rule in snapshot.",
+      "action": "Validate telemetry and develop or test a detection for this scoped target.",
+      "horizon": "0–30 days"
+    },
+    {
+      "priority": "medium",
+      "area": "Alert review",
+      "subject": "SP-002",
+      "evidence": "30/40 reviewed alerts classified benign",
+      "action": "Review classification sample and tune with regression tests; do not disable automatically.",
+      "horizon": "31–60 days"
+    },
+    {
+      "priority": "medium",
+      "area": "Automation",
+      "subject": "incident_routing",
+      "evidence": "not inventoried",
+      "action": "Implement and exercise a documented playbook.",
+      "horizon": "31–60 days"
+    },
+    {
+      "priority": "medium",
+      "area": "Rule quality",
+      "subject": "SP-005",
+      "evidence": "review <=90d: 2026-10-01",
+      "action": "Assign owner, review logic and record test evidence as applicable.",
+      "horizon": "31–60 days"
+    },
+    {
+      "priority": "medium",
+      "area": "Rule quality",
+      "subject": "SP-006",
+      "evidence": "test evidence: False",
+      "action": "Assign owner, review logic and record test evidence as applicable.",
+      "horizon": "31–60 days"
+    },
+    {
+      "priority": "low",
+      "area": "Alert review",
+      "subject": "SP-004",
+      "evidence": "Zero alerts in 90-day snapshot; not proof of a broken rule.",
+      "action": "Check event volume, query execution and threat prevalence before tuning.",
+      "horizon": "61–90 days"
+    },
+    {
+      "priority": "low",
+      "area": "Alert review",
+      "subject": "SP-005",
+      "evidence": "Zero alerts in 90-day snapshot; not proof of a broken rule.",
+      "action": "Check event volume, query execution and threat prevalence before tuning.",
+      "horizon": "61–90 days"
+    }
+  ],
+  "priority_counts": {
+    "high": 2,
+    "medium": 4,
+    "low": 2
+  },
+  "inventory": {
+    "rules": 6,
+    "active_rules": 6,
+    "sources": 5,
+    "automations": 3
+  },
+  "provenance": {
+    "methodology_version": "1.0",
+    "schema_version": 1,
+    "inventory_sha256": "fb5c9fa6db5a44c74ec69a79c875b8b765f80fe4314f234bdb6efb6433feeeda",
+    "scope_sha256": "6ba3db67d58c9fe85bb5bb4efbe57ae2e4cbb50f66b24858ffb84be010e5c0cf"
+  },
+  "comparison": {
+    "baseline_as_of": "2026-12-15",
+    "current_as_of": "2027-01-15",
+    "baseline_sha256": "cd39586adefa1d36260090d3b60cc34896e8f9c6ce3ee7231e9ea7c699dc2851",
+    "overall_before": 65.3,
+    "overall_after": 86.1,
+    "overall_delta": 20.8,
+    "dimensions": [
+      {
+        "name": "Telemetry coverage",
+        "before": 60.0,
+        "after": 100.0,
+        "delta": 40.0,
+        "before_total": 5,
+        "after_total": 5
+      },
+      {
+        "name": "Detection rule quality",
+        "before": 80.0,
+        "after": 91.7,
+        "delta": 11.7,
+        "before_total": 20,
+        "after_total": 24
+      },
+      {
+        "name": "MITRE coverage",
+        "before": 60.0,
+        "after": 100.0,
+        "delta": 40.0,
+        "before_total": 5,
+        "after_total": 5
+      },
+      {
+        "name": "Automation maturity",
+        "before": 50.0,
+        "after": 75.0,
+        "delta": 25.0,
+        "before_total": 4,
+        "after_total": 4
+      },
+      {
+        "name": "Identity monitoring",
+        "before": 75.0,
+        "after": 50.0,
+        "delta": -25.0,
+        "before_total": 4,
+        "after_total": 4
+      },
+      {
+        "name": "IR integration",
+        "before": 66.7,
+        "after": 100.0,
+        "delta": 33.3,
+        "before_total": 3,
+        "after_total": 3
+      }
+    ],
+    "check_changes": [
+      {
+        "dimension": "Telemetry coverage",
+        "check": "AzureActivity",
+        "status": "improved",
+        "before": {
+          "name": "AzureActivity",
+          "passed": false,
+          "evidence": "enabled=True; last event=2026-12-10"
+        },
+        "after": {
+          "name": "AzureActivity",
+          "passed": true,
+          "evidence": "enabled=True; last event=2027-01-15"
+        }
+      },
+      {
+        "dimension": "Telemetry coverage",
+        "check": "DeviceEvents",
+        "status": "improved",
+        "before": {
+          "name": "DeviceEvents",
+          "passed": false,
+          "evidence": "not in inventory"
+        },
+        "after": {
+          "name": "DeviceEvents",
+          "passed": true,
+          "evidence": "enabled=True; last event=2027-01-15"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-002: review <=90d",
+        "status": "improved",
+        "before": {
+          "name": "SP-002: review <=90d",
+          "passed": false,
+          "evidence": "2026-08-10"
+        },
+        "after": {
+          "name": "SP-002: review <=90d",
+          "passed": true,
+          "evidence": "2027-01-10"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-003: owner",
+        "status": "improved",
+        "before": {
+          "name": "SP-003: owner",
+          "passed": false,
+          "evidence": "missing"
+        },
+        "after": {
+          "name": "SP-003: owner",
+          "passed": true,
+          "evidence": "Identity SOC"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-004: healthy sources",
+        "status": "improved",
+        "before": {
+          "name": "SP-004: healthy sources",
+          "passed": false,
+          "evidence": "AzureActivity"
+        },
+        "after": {
+          "name": "SP-004: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-004: test evidence",
+        "status": "improved",
+        "before": {
+          "name": "SP-004: test evidence",
+          "passed": false,
+          "evidence": "False"
+        },
+        "after": {
+          "name": "SP-004: test evidence",
+          "passed": true,
+          "evidence": "True"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-005: healthy sources",
+        "status": "added",
+        "before": null,
+        "after": {
+          "name": "SP-005: healthy sources",
+          "passed": true,
+          "evidence": "all healthy"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-005: owner",
+        "status": "added",
+        "before": null,
+        "after": {
+          "name": "SP-005: owner",
+          "passed": true,
+          "evidence": "Endpoint SOC"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-005: review <=90d",
+        "status": "added",
+        "before": null,
+        "after": {
+          "name": "SP-005: review <=90d",
+          "passed": false,
+          "evidence": "2026-10-01"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-005: test evidence",
+        "status": "added",
+        "before": null,
+        "after": {
+          "name": "SP-005: test evidence",
+          "passed": true,
+          "evidence": "True"
+        }
+      },
+      {
+        "dimension": "Detection rule quality",
+        "check": "SP-006: test evidence",
+        "status": "regressed",
+        "before": {
+          "name": "SP-006: test evidence",
+          "passed": true,
+          "evidence": "True"
+        },
+        "after": {
+          "name": "SP-006: test evidence",
+          "passed": false,
+          "evidence": "False"
+        }
+      },
+      {
+        "dimension": "MITRE coverage",
+        "check": "T1059",
+        "status": "improved",
+        "before": {
+          "name": "T1059",
+          "passed": false,
+          "evidence": "no enabled, tested rule with healthy dependencies"
+        },
+        "after": {
+          "name": "T1059",
+          "passed": true,
+          "evidence": "SP-005"
+        }
+      },
+      {
+        "dimension": "MITRE coverage",
+        "check": "T1530",
+        "status": "improved",
+        "before": {
+          "name": "T1530",
+          "passed": false,
+          "evidence": "no enabled, tested rule with healthy dependencies"
+        },
+        "after": {
+          "name": "T1530",
+          "passed": true,
+          "evidence": "SP-004"
+        }
+      },
+      {
+        "dimension": "Automation maturity",
+        "check": "account_containment",
+        "status": "improved",
+        "before": {
+          "name": "account_containment",
+          "passed": false,
+          "evidence": "enabled=True; tested=False; disruptive=True; approval=False"
+        },
+        "after": {
+          "name": "account_containment",
+          "passed": true,
+          "evidence": "enabled=True; tested=True; disruptive=True; approval=True"
+        }
+      },
+      {
+        "dimension": "Identity monitoring",
+        "check": "legacy_auth",
+        "status": "regressed",
+        "before": {
+          "name": "legacy_auth",
+          "passed": true,
+          "evidence": "SP-006"
+        },
+        "after": {
+          "name": "legacy_auth",
+          "passed": false,
+          "evidence": "no enabled, tested rule with healthy dependencies"
+        }
+      },
+      {
+        "dimension": "IR integration",
+        "check": "SP-003",
+        "status": "improved",
+        "before": {
+          "name": "SP-003",
+          "passed": false,
+          "evidence": "owner=missing; runbook=False"
+        },
+        "after": {
+          "name": "SP-003",
+          "passed": true,
+          "evidence": "owner=Identity SOC; runbook=True"
+        }
+      }
+    ],
+    "notes": [
+      "Same declared scope and scoring methodology; inventory and evidence can change.",
+      "Workspace name is a label, not authenticated identity. Verify snapshot origin.",
+      "Added or removed checks are not resolved gaps; review denominator changes.",
+      "Score changes are not measured changes in breach probability."
+    ]
+  }
+}

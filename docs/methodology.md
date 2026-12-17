@@ -24,3 +24,11 @@ High priority includes missing/stale scoped sources, unhealthy rule prerequisite
 ## Threat model and deployment boundary
 
 The local CLI trusts the operator to supply a correctly scoped, authorized inventory. It validates types, IDs, date boundaries and counts; escapes untrusted strings in HTML; makes no network calls. The report contains internal control gaps and should be considered sensitive when using real data. No access control or encryption is implemented for local files. Do not expose the report as a public service or feed untrusted oversized files. A future Azure adapter should use least-privilege read access, explicit consent, pagination, rate-limit handling, snapshot consistency and provenance. Store tokens outside code and avoid exporting raw sensitive logs. Rule quality is an assessment of documented metadata, not actual KQL correctness.
+
+## Snapshot comparison (v0.2)
+
+The comparison takes two raw version-1 inventories and reassesses both using methodology 1.0. Dates must increase; workspace display name and source type must match. Scope fingerprints compare the four defined scope lists ignoring list order. The workspace name is not a stable authenticated resource identifier. For actual use, independently verify the workspace identity and collection process.
+
+Each dimension reports before/after scores, point differences and check counts. Checks are joined by dimension and check name. A gap becoming a pass is improved; a pass becoming a gap is regressed; absent/present keys are added or removed. These changes are only as trustworthy as the supplied inventory. Changing rule populations can change denominators even if declared scope matches; inspect added and removed checks. N/A differences remain N/A.
+
+The inventory SHA-256 is computed over canonical JSON (sorted object keys, compact separators, UTF-8); array order is preserved. Scope SHA-256 sorts the four scope lists. Neither fingerprint authenticates the origin or proves evidence integrity unless independently trusted. No raw customer data should be committed to the public repository.

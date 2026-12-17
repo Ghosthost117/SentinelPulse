@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelpulse"
+version = "0.2.0"
+description = "Offline detection health assessments and snapshot comparisons"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["sentinelpulse*"]
